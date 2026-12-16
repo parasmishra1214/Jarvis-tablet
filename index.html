@@ -144,8 +144,8 @@ function speak(text){
  speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(text);
  utterance.lang=lang;
- utterance.rate=0.95;
- utterance.pitch=1;
+ utterance.rate=0.82;
+ utterance.pitch=0.65;
  utterance.onstart=()=>status("JARVIS SPEAKING");
  utterance.onend=()=>status("SYSTEM ONLINE · OFFLINE MODE");
  speechSynthesis.speak(utterance);
