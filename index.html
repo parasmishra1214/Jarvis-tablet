@@ -1,103 +1,271 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#04101d">
-<meta name="description" content="Personal JARVIS-style voice assistant">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/jarvis.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020914">
 <title>J.A.R.V.I.S.</title>
 <style>
-:root{--bg:#020914;--panel:#071b2a;--cyan:#43ddff;--cyan2:#1289b0;--text:#e4f8ff;--muted:#82adbd;--line:#1a5269}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 25%,#0a2639 0%,var(--bg) 60%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{max-width:900px;margin:auto;padding:18px 16px calc(22px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{color:var(--cyan);font-weight:800;letter-spacing:.22em;font-size:clamp(20px,4vw,28px)}.sub{color:var(--muted);font-size:9px;letter-spacing:.16em}
-button,input,select{font:inherit}button{border:1px solid var(--line);background:#092337;color:var(--cyan);border-radius:12px;padding:12px 15px;font-weight:650}
-button:disabled{opacity:.45}.primary{background:var(--cyan);color:#00121d;border-color:var(--cyan)}
-#status{margin:14px 0;padding:11px 13px;border:1px solid #17445a;background:#061724;border-radius:12px;color:var(--muted);font-size:11px;letter-spacing:.12em}
-.reactor-wrap{height:220px;display:grid;place-items:center;position:relative}
-.reactor{width:178px;height:178px;border-radius:50%;border:2px solid #1c91b6;display:grid;place-items:center;position:relative;box-shadow:0 0 24px #19bde755,inset 0 0 24px #19bde733;animation:pulse 3s ease-in-out infinite}
-.reactor:before,.reactor:after{content:"";position:absolute;border-radius:50%;border:1px solid #39d8ff88}
-.reactor:before{inset:12px;border-left-color:transparent;animation:spin 9s linear infinite}
-.reactor:after{inset:25px;border-right-color:transparent;animation:spin 6s linear infinite reverse}
-.core{text-align:center;color:var(--cyan);font-size:42px;font-weight:200;text-shadow:0 0 18px #42dfff}.core small{display:block;font-size:9px;letter-spacing:.35em}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{box-shadow:0 0 38px #19bde788,inset 0 0 34px #19bde755;transform:scale(1.025)}}
-.section-title{font-size:10px;letter-spacing:.18em;color:var(--muted);margin:8px 0}
-#chat{height:min(34vh,340px);min-height:180px;overflow:auto;border:1px solid #16445b;border-radius:14px;background:#03111d;padding:12px}
-.msg{margin:10px 0;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:14px}.user{margin-left:auto;background:#0b3044;padding:10px 12px;border-radius:12px 12px 3px 12px}.assistant{margin-right:auto;background:#082033;padding:10px 12px;border-radius:12px 12px 12px 3px}.who{color:var(--cyan);font-size:9px;letter-spacing:.15em;margin-bottom:4px}
-.composer{display:flex;gap:8px;margin-top:10px}.composer input{min-width:0;flex:1;background:#061a29;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tools button{flex:1;min-width:100px}
-details{margin-top:12px;border:1px solid #16445b;background:#061724;border-radius:12px;padding:12px}summary{color:var(--cyan);font-weight:650;cursor:pointer}
-label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}details input,details select{width:100%;background:#03111d;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px}
-.note{color:var(--muted);font-size:11px;line-height:1.5}.footer{text-align:center;color:#507b8b;font-size:10px;margin-top:15px}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at center,#09283d,#020914 75%);
+ color:#e4f8ff;font-family:Arial,sans-serif;min-height:100vh;
+}
+main{max-width:900px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:27px;font-weight:bold;letter-spacing:7px;color:#43ddff}
+.sub{font-size:9px;letter-spacing:3px;color:#82adbd}
+button,input,select{font:inherit}
+button{
+ background:#092337;color:#43ddff;border:1px solid #16445b;
+ border-radius:13px;padding:15px;cursor:pointer;font-weight:bold
+}
+button:active{background:#16445b}
+#reactor-wrap{height:260px;display:grid;place-items:center}
+.reactor{
+ width:180px;height:180px;border:2px solid #43ddff;border-radius:50%;
+ display:grid;place-items:center;position:relative;
+ box-shadow:0 0 25px #1289b0,inset 0 0 25px #1289b0;
+ animation:pulse 3s infinite;
+}
+.reactor:before{
+ content:"";position:absolute;inset:13px;border:1px dashed #43ddff;
+ border-radius:50%;animation:spin 12s linear infinite
+}
+.core{text-align:center;color:#43ddff;font-size:40px}
+.core small{display:block;font-size:9px;letter-spacing:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 45px #43ddff,inset 0 0 35px #1289b0}}
+#status,details,#chat{
+ border:1px solid #16445b;background:#061724;border-radius:14px;padding:14px;margin:12px 0
+}
+.section-title{font-size:10px;letter-spacing:3px;color:#82adbd;margin:18px 0}
+#chat{height:300px;overflow:auto}
+.msg{padding:13px;margin:10px 0;border-radius:12px;white-space:pre-wrap;line-height:1.5}
+.assistant{background:#092337}
+.user{background:#123c51;text-align:right}
+.who{font-size:10px;color:#43ddff;margin-bottom:5px}
+.composer{display:flex;gap:8px;margin-top:10px}
+.composer input{
+ min-width:0;flex:1;background:#061724;color:white;
+ border:1px solid #16445b;border-radius:12px;padding:15px
+}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tools button{flex:1;min-width:110px}
+label{display:block;color:#82adbd;font-size:12px;margin:12px 0 5px}
+details input,details select{
+ width:100%;padding:13px;background:#061724;color:white;
+ border:1px solid #16445b;border-radius:10px
+}
+.note{font-size:11px;color:#82adbd;line-height:1.5}
+footer{text-align:center;color:#507b8b;font-size:10px;margin:25px}
 </style>
 </head>
 <body>
 <main>
-<header><div><div class="brand">J.A.R.V.I.S.</div><div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div></div><button id="settingsJump">CONFIG</button></header>
-<div class="reactor-wrap"><div class="reactor"><div class="core">J<small>CORE ONLINE</small></div></div></div>
-<div id="status">SYSTEM STANDBY · CONFIGURE AI TO BEGIN</div>
+<header>
+ <div>
+  <div class="brand">J.A.R.V.I.S.</div>
+  <div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+ </div>
+ <button onclick="toggleLanguage()">LANGUAGE</button>
+</header>
+
+<div id="reactor-wrap">
+ <div class="reactor">
+  <div class="core">J<small>CORE ONLINE</small></div>
+ </div>
+</div>
+
+<div id="status">SYSTEM ONLINE · OFFLINE MODE</div>
 <div class="section-title">COMMUNICATION LOG</div>
-<div id="chat" aria-live="polite"><div class="msg assistant"><div class="who">JARVIS</div>Good day. My interface is online. Add your AI connection in CONFIG, then type or use the microphone.</div></div>
-<div class="composer"><input id="message" placeholder="Talk to JARVIS..." autocomplete="off"><button id="send" class="primary">SEND</button></div>
-<div class="tools"><button id="mic">🎙 MIC</button><button id="stop">■ STOP VOICE</button><button id="browser">WEB</button><button id="clock">ALARMS</button></div>
-<details id="config">
-<summary>AI CONNECTION / CONFIGURATION</summary>
-<label for="endpoint">API endpoint</label><input id="endpoint" value="https://openrouter.ai/api/v1/chat/completions">
-<label for="model">Model ID</label><input id="model" value="openrouter/free">
-<label for="key">API key</label><input id="key" type="password" placeholder="Paste your provider API key">
-<label for="lang">Voice recognition language</label>
-<select id="lang"><option value="auto">Auto / English India</option><option value="hi-IN">Hindi (India)</option><option value="en-IN">English (India)</option></select>
-<div class="tools"><button id="save" class="primary">SAVE CONFIG</button><button id="forget">CLEAR SAVED KEY</button></div>
-<p class="note">Personal prototype only. The key is kept in this browser's local storage, but browser-based apps cannot keep API keys truly secret. Do not publish or share this app with a key configured. Set provider spending limits, use only free models if available, and never add payment details just to test this project. Follow the provider's age requirements; ask a parent/guardian for help if needed.</p>
+<div id="chat" aria-live="polite">
+ <div class="msg assistant">
+  <div class="who">JARVIS</div>
+  Hello! I am JARVIS. How may I assist you?
+ </div>
+</div>
+
+<div class="composer">
+ <input id="message" placeholder="Talk to JARVIS..." autocomplete="off">
+ <button onclick="sendMessage()">SEND</button>
+</div>
+
+<div class="tools">
+ <button onclick="listen()">🎙 MIC</button>
+ <button onclick="stopVoice()">■ STOP VOICE</button>
+ <button onclick="showTime()">◷ TIME</button>
+ <button onclick="showDate()">▦ DATE</button>
+</div>
+
+<div class="tools">
+ <button onclick="setAlarm()">⏰ SET REMINDER</button>
+ <button onclick="toggleLanguage()">🌐 LANGUAGE</button>
+</div>
+
+<details>
+ <summary>JARVIS SETTINGS</summary>
+ <label>Response language</label>
+ <select id="language" onchange="setLanguage()">
+  <option value="en-IN">English</option>
+  <option value="hi-IN">Hindi</option>
+ </select>
+ <p class="note">Offline assistant. No API key required. Speech availability depends on voices installed on your tablet.</p>
 </details>
-<p class="footer">PERSONAL TABLET ASSISTANT · INTERNET REQUIRED FOR AI</p>
+
+<footer>J.A.R.V.I.S. · PERSONAL OFFLINE ASSISTANT</footer>
 </main>
+
 <script>
+let lang="en-IN";
+
 const $=id=>document.getElementById(id);
-const state={history:[],busy:false,recognition:null};
-const saved=JSON.parse(localStorage.getItem('jarvis-config')||'{}');
-$('endpoint').value=saved.endpoint||$('endpoint').value;
-$('model').value=saved.model||$('model').value;
-$('key').value=saved.key||'';
-$('lang').value=saved.lang||'auto';
-function status(s){$('status').textContent=s}
-function addMessage(role,text){const el=document.createElement('div');el.className='msg '+(role==='user'?'user':'assistant');const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'YOU':'JARVIS';const body=document.createElement('div');body.textContent=text;el.append(who,body);$('chat').append(el);$('chat').scrollTop=$('chat').scrollHeight}
-function config(){return {endpoint:$('endpoint').value.trim(),model:$('model').value.trim(),key:$('key').value.trim(),lang:$('lang').value}}
-function speak(text){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097F]/.test(text)?'hi-IN':'en-IN';u.rate=1;window.speechSynthesis.speak(u)}
-function save(){localStorage.setItem('jarvis-config',JSON.stringify(config()));status('CONFIGURATION SAVED')}
-$('save').onclick=save;
-$('forget').onclick=()=>{localStorage.removeItem('jarvis-config');$('key').value='';status('SAVED KEY CLEARED')};
-$('settingsJump').onclick=()=>{$('config').open=!$('config').open;$('config').scrollIntoView({behavior:'smooth',block:'nearest'})};
-async function send(text){
- text=text.trim();if(!text||state.busy)return;
- const c=config();if(!c.key){$('config').open=true;status('ADD YOUR AI API KEY IN CONFIG');return}
- state.busy=true;$('send').disabled=true;addMessage('user',text);state.history.push({role:'user',content:text});status('JARVIS IS THINKING');
- try{
-  if(!c.endpoint.startsWith('https://'))throw Error('Please use a secure HTTPS endpoint.');
-  const response=await fetch(c.endpoint,{method:'POST',headers:{'Authorization':'Bearer '+c.key,'Content-Type':'application/json','HTTP-Referer':location.origin,'X-Title':'Jarvis Tablet'},body:JSON.stringify({model:c.model,messages:[{role:'system',content:'You are JARVIS, a helpful, calm, concise personal AI assistant. Reply in the language the user uses, especially natural Hindi or English. Never claim to control the device or perform actions you did not perform.'},...state.history.slice(-16)],temperature:.7})});
-  const data=await response.json();if(!response.ok)throw Error(data?.error?.message||('API error '+response.status));
-  const reply=data.choices?.[0]?.message?.content;if(!reply)throw Error('The AI returned an empty reply.');
-  state.history.push({role:'assistant',content:reply});addMessage('assistant',reply);speak(reply);status('ONLINE');
- }catch(e){addMessage('assistant','Connection error: '+e.message);status('CONNECTION ERROR')}
- finally{state.busy=false;$('send').disabled=false}
+
+function status(text){$("status").textContent=text}
+
+function addMessage(role,text){
+ const div=document.createElement("div");
+ div.className="msg "+role;
+ const who=document.createElement("div");
+ who.className="who";
+ who.textContent=role==="user"?"YOU":"JARVIS";
+ const content=document.createElement("div");
+ content.textContent=text;
+ div.append(who,content);
+ $("chat").appendChild(div);
+ $("chat").scrollTop=$("chat").scrollHeight;
 }
-$('send').onclick=()=>send($('message').value).then(()=>$('message').value='');
-$('message').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
-$('stop').onclick=()=>{if(state.recognition)state.recognition.stop();window.speechSynthesis?.cancel();status('VOICE STOPPED')};
-$('browser').onclick=()=>window.open('https://www.google.com','_blank','noopener');
-$('clock').onclick=()=>{location.href='intent:#Intent;action=android.intent.action.SHOW_ALARMS;end'};
-// Speech recognition is browser/device-dependent and requires microphone permission.
-$('mic').onclick=()=>{
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  status("SPEECH OUTPUT NOT AVAILABLE");return;
+ }
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=lang;
+ utterance.rate=0.95;
+ utterance.pitch=1;
+ utterance.onstart=()=>status("JARVIS SPEAKING");
+ utterance.onend=()=>status("SYSTEM ONLINE · OFFLINE MODE");
+ speechSynthesis.speak(utterance);
+}
+
+function reply(text){
+ addMessage("assistant",text);
+ speak(text);
+}
+
+function stopVoice(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ status("VOICE STOPPED");
+}
+
+function showTime(){
+ const t=new Date().toLocaleTimeString(
+  lang,{hour:"2-digit",minute:"2-digit"}
+ );
+ reply(lang==="hi-IN"?"अभी समय है "+t:"The current time is "+t);
+}
+
+function showDate(){
+ const d=new Date().toLocaleDateString(
+  lang,{weekday:"long",year:"numeric",month:"long",day:"numeric"}
+ );
+ reply(lang==="hi-IN"?"आज की तारीख "+d:"Today's date is "+d);
+}
+
+function setLanguage(){
+ lang=$("language").value;
+ reply(lang==="hi-IN"?"हिंदी भाषा चालू है।":"English language activated.");
+}
+
+function toggleLanguage(){
+ $("language").value=lang==="en-IN"?"hi-IN":"en-IN";
+ setLanguage();
+}
+
+function offlineAnswer(text){
+ const q=text.toLowerCase().trim();
+
+ if(/^(hi|hello|hey|hello jarvis|hey jarvis)$/.test(q))
+  return lang==="hi-IN"?"नमस्ते! मैं आपकी सहायता के लिए तैयार हूँ।":"Hello! I am ready to assist you.";
+
+ if(q.includes("time")||q.includes("समय")) {
+  const t=new Date().toLocaleTimeString(lang,{hour:"2-digit",minute:"2-digit"});
+  return lang==="hi-IN"?"अभी समय है "+t:"The time is "+t;
+ }
+
+ if(q.includes("date")||q.includes("तारीख")) {
+  const d=new Date().toLocaleDateString(lang);
+  return lang==="hi-IN"?"आज की तारीख "+d:"Today's date is "+d;
+ }
+
+ if(q.includes("your name")||q.includes("who are you")||q.includes("तुम्हारा नाम"))
+  return lang==="hi-IN"?"मेरा नाम जार्विस है।":"My name is JARVIS, your personal assistant.";
+
+ if(q.includes("how are you")||q.includes("कैसे हो"))
+  return lang==="hi-IN"?"मैं ठीक हूँ और आपकी सहायता के लिए तैयार हूँ।":"I am functioning perfectly and ready to help.";
+
+ if(q.includes("thank"))
+  return lang==="hi-IN"?"आपका स्वागत है।":"You're welcome.";
+
+ if(q.includes("stop"))
+  return lang==="hi-IN"?"ठीक है।":"Understood.";
+
+ if(q.includes("help")||q.includes("मदद"))
+  return lang==="hi-IN"?"आप समय, तारीख, अभिवादन और सामान्य कमांड पूछ सकते हैं।":"You can ask me about the time, date, greetings and basic commands.";
+
+ return lang==="hi-IN"
+  ?"माफ़ कीजिए, मैं अभी ऑफलाइन मोड में इस सवाल का जवाब नहीं दे सकता।"
+  :"I am currently in offline mode. I don't know how to answer that yet.";
+}
+
+function sendMessage(){
+ const input=$("message");
+ const text=input.value.trim();
+ if(!text)return;
+ input.value="";
+ addMessage("user",text);
+ const answer=offlineAnswer(text);
+ reply(answer);
+}
+
+$("message").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+
+function listen(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){status('SPEECH RECOGNITION NOT SUPPORTED IN THIS BROWSER');return}
- const c=config(),r=new SR();state.recognition=r;r.lang=c.lang==='auto'?'en-IN':c.lang;r.interimResults=false;r.maxAlternatives=1;
- r.onstart=()=>status('LISTENING · SPEAK NOW');r.onerror=e=>status('MIC ERROR · '+e.error);r.onend=()=>{if(!state.busy)status('ONLINE')};
- r.onresult=e=>{$('message').value=e.results[0][0].transcript;send($('message').value).then(()=>$('message').value='')};
- try{r.start()}catch(e){status('MICROPHONE COULD NOT START')}
-};
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+ if(!SR){
+  status("MICROPHONE SPEECH RECOGNITION NOT SUPPORTED");
+  reply("Speech recognition is not supported in this browser. Please type your command.");
+  return;
+ }
+ const recognition=new SR();
+ recognition.lang=lang;
+ recognition.onstart=()=>status("LISTENING...");
+ recognition.onresult=e=>{
+  $("message").value=e.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.onerror=()=>status("MICROPHONE ERROR");
+ recognition.onend=()=>status("SYSTEM ONLINE · OFFLINE MODE");
+ try{recognition.start()}
+ catch(e){status("MICROPHONE COULD NOT START")}
+}
+
+function setAlarm(){
+ const minutes=prompt(lang==="hi-IN"?"कितने मिनट बाद याद दिलाऊँ?":"Remind me after how many minutes?");
+ const n=Number(minutes);
+ if(!Number.isFinite(n)||n<=0||n>1440)return;
+ reply(lang==="hi-IN"?"ठीक है, रिमाइंडर सेट हो गया।":"Reminder set.");
+ setTimeout(()=>{
+  reply(lang==="hi-IN"?"आपका रिमाइंडर है।":"This is your reminder.");
+ },n*60000);
+}
+
+status("SYSTEM ONLINE · OFFLINE MODE");
 </script>
-</body></html>
+</body>
+</html>
