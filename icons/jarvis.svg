@@ -1,0 +1,8 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#020914"/>
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#43ddff" stroke-width="12"/>
+  <circle cx="256" cy="256" r="155" fill="none" stroke="#1289b0" stroke-width="8" stroke-dasharray="28 14"/>
+  <circle cx="256" cy="256" r="118" fill="#071b2a" stroke="#43ddff" stroke-width="5"/>
+  <text x="256" y="300" font-family="Arial,sans-serif" font-size="150" text-anchor="middle" fill="#e4f8ff">J</text>
+</svg>
